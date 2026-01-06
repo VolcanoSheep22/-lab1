@@ -58,7 +58,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnEvents"
             app:layout_constraintMarginStart="16dp"
-            app:layout_constraintMarginEnd="8dp"/>
+            app:layout_constraintMarginEnd="8dp"
+            android:onClick="onButtonClick"/>
 
 
         <ImageButton
@@ -74,7 +75,8 @@
             app:layout_constraintStart_toEndOf="@id/btnFacilities"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintMarginStart="8dp"
-            app:layout_constraintMarginEnd="16dp"/>
+            app:layout_constraintMarginEnd="16dp"
+            android:onClick="onButtonClick"/>
 
 
         <ImageButton
@@ -91,7 +93,8 @@
             app:layout_constraintEnd_toStartOf="@id/btnSupport"
             app:layout_constraintMarginTop="16dp"
             app:layout_constraintMarginStart="16dp"
-            app:layout_constraintMarginEnd="8dp"/>
+            app:layout_constraintMarginEnd="8dp"
+            android:onClick="onButtonClick"/>
 
 
         <ImageButton
@@ -108,7 +111,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintMarginTop="16dp"
             app:layout_constraintMarginStart="8dp"
-            app:layout_constraintMarginEnd="16dp"/>
+            app:layout_constraintMarginEnd="16dp"
+            android:onClick="onButtonClick"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
