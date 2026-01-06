@@ -1,7 +1,10 @@
 package com.example.myapplication;
 
+import android.content.Intent;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -11,25 +14,45 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
     }
 
-
-    public void onButtonClick(View view) {
-        String toastText = "";
-
+    
+    private int getButtonIndex(View view) {
         switch (view.getId()) {
             case R.id.btnFacilities:
-                toastText = "Facilities clicked";
-                break;
+                return 0;
             case R.id.btnEvents:
-                toastText = "Events clicked";
-                break;
+                return 1;
             case R.id.btnClubs:
-                toastText = "Clubs clicked";
-                break;
+                return 2;
             case R.id.btnSupport:
-                toastText = "Support clicked";
-                break;
+                return 3;
+            default:
+                return -1;
+        }
+    }
+
+
+    public void onButtonClick(View view) {
+
+        int buttonIndex = getButtonIndex(view);
+        if (buttonIndex == -1) {
+            return;
         }
 
+
+        String[] toastTexts = {
+                "Facilities clicked",
+                "Events clicked",
+                "Clubs clicked",
+                "Support clicked"
+        };
+        String toastText = toastTexts[buttonIndex];
         Toast.makeText(this, toastText, Toast.LENGTH_SHORT).show();
+
+
+        Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+        intent.putExtra("selected_index", buttonIndex);
+        startActivity(intent);
     }
 }
+
+
