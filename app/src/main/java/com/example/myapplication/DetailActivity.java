@@ -1,24 +1,42 @@
 package com.example.myapplication;
 
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 public class DetailActivity extends AppCompatActivity {
 
-    @Override
+    @Overrides
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_detail);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+
+        int index = getIntent().getIntExtra("index", 0);
+
+        String[] titles = getResources().getStringArray(R.array.topic_titles);
+        String[] details = getResources().getStringArray(R.array.topic_details);
+        String[] imageNames = getResources().getStringArray(R.array.topic_images);
+
+
+        String title = titles[index];
+        String detail = details[index];
+        String imageName = imageNames[index];
+
+
+        TextView tvTitle = findViewById(R.id.tvDetailTitle);
+        TextView tvContent = findViewById(R.id.tvDetailContent);
+        ImageView ivImage = findViewById(R.id.ivDetailImage);
+
+
+        tvTitle.setText(title);
+        tvContent.setText(detail);
+
+        int imageResId = getResources().getIdentifier(
+                imageName,
+                "drawable",
+                getPackageName()  
+        );
+        ivImage.setImageResource(imageResId);
     }
 }

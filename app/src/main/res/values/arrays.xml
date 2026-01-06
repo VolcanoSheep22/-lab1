@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="topic_titles">
+        <item>Facilities</item>
+        <item>Events</item>
+        <item>Clubs</item>
+        <item>Support</item>
+    </string-array>
+
+
+    <string-array name="topic_details">
+        <item>The University of Waikato offers world-class facilities including libraries, labs, sports centers, and study spaces. All facilities are accessible to enrolled students with a valid student ID.</item>
+        <item>Campus events include orientation weeks, academic seminars, cultural festivals, and social gatherings. Check the app regularly for upcoming events and registration details.</item>
+        <item>Join over 100 student clubs covering sports, arts, academics, and culture. Clubs provide a great way to meet new people and develop skills outside the classroom.</item>
+        <item>Student support services include academic advising, counseling, career guidance, and health services. Our team is dedicated to helping you succeed during your studies.</item>
+    </string-array>
+
+
+    <string-array name="topic_images">
+        <item>facilities_detail</item>
+        <item>events_detail</item>
+        <item>clubs_detail</item>
+        <item>support_detail</item>
+    </string-array>
+</resources>

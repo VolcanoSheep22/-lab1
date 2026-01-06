@@ -14,7 +14,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
     }
 
-    
+
     private int getButtonIndex(View view) {
         switch (view.getId()) {
             case R.id.btnFacilities:
