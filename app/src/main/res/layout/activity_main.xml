@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- 横幅图片 -->
+    <ImageView
+        android:id="@+id/ivBanner"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:src="@drawable/banner"
+        android:scaleType="centerCrop"
+        app:layout_constraintHeight_percent="0.3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- 标题文本（40sp 硬编码允许） -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome to University of Waikato CampusLife - Your Pocket Guide"
+        android:textSize="40sp"
+        android:textColor="@android:color/white"
+        android:shadowColor="@android:color/black"
+        android:shadowRadius="2"
+        app:layout_constraintTop_toBottomOf="@id/ivBanner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintMarginTop="16dp"/>
+
+    <!-- 按钮网格：2行2列（使用 ConstraintLayout 嵌套） -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintMarginTop="16dp">
+
+        <!-- 第一行第一列：Facilities 按钮 -->
+        <ImageButton
+            android:id="@+id/btnFacilities"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/facilities"
+            android:scaleType="centerCrop"
+            android:background="?attr/selectableItemBackground"
+            app:layout_constraintWidth_percent="0.45"
+            app:layout_constraintHeight_percent="0.4"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnEvents"
+            app:layout_constraintMarginStart="16dp"
+            app:layout_constraintMarginEnd="8dp"/>
+
+        <!-- 第一行第二列：Events 按钮 -->
+        <ImageButton
+            android:id="@+id/btnEvents"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/events"
+            android:scaleType="centerCrop"
+            android:background="?attr/selectableItemBackground"
+            app:layout_constraintWidth_percent="0.45"
+            app:layout_constraintHeight_percent="0.4"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnFacilities"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintMarginStart="8dp"
+            app:layout_constraintMarginEnd="16dp"/>
+
+        <!-- 第二行第一列：Clubs 按钮 -->
+        <ImageButton
+            android:id="@+id/btnClubs"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/clubs"
+            android:scaleType="centerCrop"
+            android:background="?attr/selectableItemBackground"
+            app:layout_constraintWidth_percent="0.45"
+            app:layout_constraintHeight_percent="0.4"
+            app:layout_constraintTop_toBottomOf="@id/btnFacilities"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnSupport"
+            app:layout_constraintMarginTop="16dp"
+            app:layout_constraintMarginStart="16dp"
+            app:layout_constraintMarginEnd="8dp"/>
+
+        <!-- 第二行第二列：Support 按钮 -->
+        <ImageButton
+            android:id="@+id/btnSupport"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/support"
+            android:scaleType="centerCrop"
+            android:background="?attr/selectableItemBackground"
+            app:layout_constraintWidth_percent="0.45"
+            app:layout_constraintHeight_percent="0.4"
+            app:layout_constraintTop_toBottomOf="@id/btnEvents"
+            app:layout_constraintStart_toEndOf="@id/btnClubs"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintMarginTop="16dp"
+            app:layout_constraintMarginStart="8dp"
+            app:layout_constraintMarginEnd="16dp"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
